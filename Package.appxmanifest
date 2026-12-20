@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap6="http://schemas.microsoft.com/appx/manifest/uap/windows10/6"
+  xmlns:uap11="http://schemas.microsoft.com/appx/manifest/uap/windows10/11"
+  IgnorableNamespaces="uap uap6 uap11 mp">
+
+  <Identity
+    Name="ecebc536-fcc3-4a20-bc12-97b26aa7ffeb"
+    Publisher="CN=ZIP"
+    Version="1.0.1.0" />
+
+  <mp:PhoneIdentity PhoneProductId="ecebc536-fcc3-4a20-bc12-97b26aa7ffeb" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+
+  <Properties>
+    <DisplayName>aos_clipboard</DisplayName>
+    <PublisherDisplayName>Helium</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.0.0" MaxVersionTested="10.0.0.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate"/>
+  </Resources>
+
+  <Applications>
+    <Application Id="App"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="aos_clipboard.App">
+      <uap:VisualElements
+        DisplayName="aos_clipboard"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        Description="aos_clipboard"
+        BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"/>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Required together with the documentsLibrary capability: allows the
+             capture log file type in the Documents library. -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="capturelog">
+            <uap:DisplayName>aos_clipboard capture log</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.log</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <uap6:Capability Name="graphicsCapture" />
+    <!-- Win11: lets the app create a capture item without the picker. -->
+    <uap11:Capability Name="graphicsCaptureProgrammatic" />
+    <!-- Lets CaptureLog append aos_clipboard_capture.log in Documents. -->
+    <uap:Capability Name="documentsLibrary" />
+  </Capabilities>
+</Package>
